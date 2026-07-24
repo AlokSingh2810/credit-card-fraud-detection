@@ -206,7 +206,6 @@ class ModelTrainer:
                     colsample_bytree=xgb.get("colsample_bytree", 0.8),
                     random_state=xgb.get("random_state", self.random_seed),
                     eval_metric="logloss",
-                    use_label_encoder=False,
                     n_jobs=-1
                 )
 

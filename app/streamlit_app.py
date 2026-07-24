@@ -266,7 +266,6 @@ div[data-testid="stMetric"]{{
     line-height:1.4;
 }}
 
-/* --- THE RESPONSIVE GRID (1x4 -> 2x2 -> 1x1) --- */
 .metric-grid {{
     display: grid;
     grid-template-columns: repeat(4, 1fr); /* Default Desktop: 4 columns */
@@ -275,7 +274,6 @@ div[data-testid="stMetric"]{{
     margin: 20px 0;
 }}
 
-/* Laptop / Tablet: 2x2 Layout */
 @media (max-width: 1200px) {{
     .metric-grid {{
         grid-template-columns: repeat(2, 1fr);
@@ -286,7 +284,6 @@ div[data-testid="stMetric"]{{
     }}
 }}
 
-/* Mobile: 1x1 Layout */
 @media (max-width: 650px) {{
     .metric-grid {{
         grid-template-columns: 1fr;
@@ -385,7 +382,6 @@ div[data-testid="stMetric"]{{
     margin-top:auto;
 }}
 
-/* Sidebar & Navbar Fixes */
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {{
     display: none;
 }}

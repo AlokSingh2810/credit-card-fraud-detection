@@ -7,7 +7,6 @@ training workflow.
 Author:
     Alok Singh
 """
-print("main.py started")
 from src.utils.logger import get_logger
 from src.pipelines.training_pipeline import TrainingPipeline
 
