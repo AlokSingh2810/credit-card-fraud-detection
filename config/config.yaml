@@ -1,0 +1,557 @@
+# ==============================================================================
+# Credit Card Fraud Detection Configuration
+# ==============================================================================
+
+
+project:
+
+  name: "Credit Card Fraud Detection"
+
+  version: "1.0.0"
+
+  author: "Alok Singh"
+
+  description: "Machine Learning based Credit Card Fraud Detection System"
+
+
+
+# ==============================================================================
+# General Configuration
+# ==============================================================================
+
+
+general:
+
+  random_seed: 42
+
+
+
+# ==============================================================================
+# Dataset Configuration
+# ==============================================================================
+
+
+data:
+
+  raw_data_path: "data/raw/creditcard.csv"
+
+  
+  target_column: "Class"
+
+
+  feature_columns:
+    - Time
+    - V1
+    - V2
+    - V3
+    - V4
+    - V5
+    - V6
+    - V7
+    - V8
+    - V9
+    - V10
+    - V11
+    - V12
+    - V13
+    - V14
+    - V15
+    - V16
+    - V17
+    - V18
+    - V19
+    - V20
+    - V21
+    - V22
+    - V23
+    - V24
+    - V25
+    - V26
+    - V27
+    - V28
+    - Amount
+
+  drop_columns: []
+
+  test_size: 0.20
+
+  stratify: true
+
+  X_test_path: data/processed/X_test.csv
+
+  y_test_path: data/processed/y_test.csv
+
+
+# ==============================================================================
+# Data Validation
+# ==============================================================================
+
+
+validation:
+
+  check_empty_dataset: true
+
+  check_missing_values: true
+
+  check_duplicates: true
+
+  remove_duplicates: true
+
+  check_target_column: true
+
+  minimum_rows: 1000
+
+  minimum_columns: 2
+
+
+
+# ==============================================================================
+# Feature Engineering
+# ==============================================================================
+
+
+feature_engineering:
+
+  enabled: true
+
+
+  create_time_features: true
+
+
+  create_amount_log: true
+
+
+  create_amount_bins: true
+
+
+  remove_original_time: true
+
+
+  amount_bins:
+
+
+    bins:
+
+      - -1
+
+      - 10
+
+      - 100
+
+      - 500
+
+      - 1000
+
+      - 1000000
+
+
+    labels:
+
+      - Very_Low
+
+      - Low
+
+      - Medium
+
+      - High
+
+      - Very_High
+
+
+
+# ==============================================================================
+# Preprocessing
+# ==============================================================================
+
+
+preprocessing:
+
+
+  scaler: "StandardScaler"
+
+
+  handle_class_imbalance: true
+
+
+  imbalance_method: "SMOTE"
+
+
+
+  numerical_columns:
+
+
+    # Transaction Features
+
+    - Amount
+
+    - Amount_Log
+
+    - Hour
+
+    - Day
+
+
+    # PCA Features
+
+    - V1
+
+    - V2
+
+    - V3
+
+    - V4
+
+    - V5
+
+    - V6
+
+    - V7
+
+    - V8
+
+    - V9
+
+    - V10
+
+    - V11
+
+    - V12
+
+    - V13
+
+    - V14
+
+    - V15
+
+    - V16
+
+    - V17
+
+    - V18
+
+    - V19
+
+    - V20
+
+    - V21
+
+    - V22
+
+    - V23
+
+    - V24
+
+    - V25
+
+    - V26
+
+    - V27
+
+    - V28
+
+
+
+  categorical_columns:
+
+
+    - Amount_Category
+
+
+
+  smote:
+
+
+    sampling_strategy: "auto"
+
+
+    random_state: 42
+
+
+    k_neighbors: 5
+
+
+
+
+# ==============================================================================
+# Machine Learning Models
+# ==============================================================================
+
+
+models:
+
+
+
+  logistic_regression:
+
+
+    enabled: true
+
+
+    max_iter: 1000
+
+
+    class_weight: "balanced"
+
+
+    random_state: 42
+
+
+
+
+
+  random_forest:
+
+
+    enabled: true
+
+
+    n_estimators: 300
+
+
+    max_depth: 12
+
+
+    min_samples_split: 2
+
+
+    min_samples_leaf: 1
+
+
+    class_weight: "balanced"
+
+
+    random_state: 42
+
+
+    n_jobs: -1
+
+
+
+
+
+  xgboost:
+
+
+    enabled: true
+
+
+    n_estimators: 300
+
+
+    learning_rate: 0.05
+
+
+    max_depth: 6
+
+
+    subsample: 0.8
+
+
+    colsample_bytree: 0.8
+
+
+    random_state: 42
+
+
+    use_label_encoder: false
+
+
+
+
+
+  lightgbm:
+
+
+    enabled: true
+
+
+    n_estimators: 300
+
+
+    learning_rate: 0.05
+
+
+    num_leaves: 31
+
+
+    random_state: 42
+
+
+    verbosity: -1
+
+
+
+
+
+# ==============================================================================
+# Model Storage
+# ==============================================================================
+
+
+model:
+
+
+  save_directory: "models"
+
+
+  best_model_name: "best_model.pkl"
+
+
+  preprocessing_pipeline: "preprocessor.pkl"
+
+
+  feature_engineering_pipeline: "feature_engineering.pkl"
+
+
+
+
+
+# ==============================================================================
+# Hyperparameter Tuning
+# ==============================================================================
+
+
+tuning:
+
+
+  enabled: true
+
+
+  cv: 5
+
+
+  scoring: "roc_auc"
+
+
+  n_jobs: -1
+
+
+
+
+
+# ==============================================================================
+# Evaluation
+# ==============================================================================
+
+
+evaluation:
+
+
+  metrics:
+
+
+    - accuracy
+
+    - precision
+
+    - recall
+
+    - f1
+
+    - roc_auc
+    
+
+  metrics_path: "outputs/metrics.json"
+
+
+  positive_label: 1
+
+
+  save_reports: true
+
+
+  reports_directory: "outputs/reports"
+
+
+  confusion_matrix_path: "outputs/confusion_matrix.png"
+
+
+  roc_curve_path: "outputs/roc_curve.png"
+
+
+
+
+
+# ==============================================================================
+# Logging
+# ==============================================================================
+
+
+logging:
+
+
+  log_directory: "logs"
+
+
+  log_file: "fraud_detection.log"
+
+
+  level: "INFO"
+
+
+  max_bytes: 10485760
+
+
+  backup_count: 5
+
+
+
+
+
+# ==============================================================================
+# Streamlit Configuration
+# ==============================================================================
+
+
+streamlit:
+
+
+  page_title: "Credit Card Fraud Detection"
+
+
+  page_icon: "💳"
+
+
+  layout: "wide"
+
+
+  initial_sidebar_state: "expanded"
+
+
+
+  theme:
+
+
+    primaryColor: "#FF4B4B"
+
+
+    backgroundColor: "#FFFFFF"
+
+
+    secondaryBackgroundColor: "#F0F2F6"
+
+
+    textColor: "#000000"
+
+
+
+
+
+# ==============================================================================
+# Project Paths
+# ==============================================================================
+
+
+paths:
+
+  data_path: data/raw/creditcard.csv
+
+  preprocessor_path: models/preprocessor.pkl
+
+  X_train_path: data/processed/X_train.csv
+  X_test_path: data/processed/X_test.csv
+
+  y_train_path: data/processed/y_train.csv
+  y_test_path: data/processed/y_test.csv
+
+  best_model_path: models/best_model.pkl

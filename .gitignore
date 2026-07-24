@@ -1,0 +1,23 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Logs
+logs/
+
+# Model files (optional)
+models/*.pkl
+
+# Data files
+data/raw/*.csv
+data/processed/
